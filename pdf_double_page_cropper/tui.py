@@ -414,6 +414,7 @@ class PdfDoublePageCropperApp(App[None]):
     def _reveal_output_file(self, output_path: Path) -> bool:
         resolved_path = output_path.resolve()
         if os.name == "nt":
-            subprocess.Popen(["explorer.exe", f"/select,{resolved_path}"])
+            command = f'explorer.exe /select,"{resolved_path}"'
+            subprocess.Popen(command)
             return True
         return False

@@ -127,6 +127,20 @@ class PreferencesTests(unittest.TestCase):
 
         asyncio.run(scenario())
 
+    def test_reveal_output_file_uses_explorer_select_command(self) -> None:
+        output_pdf = self.temp_dir / "result file.pdf"
+        output_pdf.touch()
+        app = PdfDoublePageCropperApp(preferences_path=self.preferences_path)
+
+        with patch("pdf_double_page_cropper.tui.os.name", "nt"), patch(
+            "pdf_double_page_cropper.tui.subprocess.Popen"
+        ) as popen_mock:
+            revealed = app._reveal_output_file(output_pdf)
+
+        self.assertTrue(revealed)
+        expected = f'explorer.exe /select,"{output_pdf.resolve()}"'
+        popen_mock.assert_called_once_with(expected)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-double-page-cropper"
+version = "0.1.0"
+description = "TUI para dividir PDFs con dobles paginas en paginas simples ordenadas."
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8.1.1",
+    "PyMuPDF>=1.27.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "reportlab>=4.4.10",
+]
+build = [
+    "pillow>=12.1.1",
+    "pyinstaller>=6.16.0",
+]
+
+[project.scripts]
+pdf-double-page-cropper = "pdf_double_page_cropper.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
